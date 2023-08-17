@@ -1,5 +1,5 @@
 ![issue_tracker_ERD](https://github.com/room-number7-presents/issue-tracker-max/assets/97204689/322aa14a-100e-4cff-b30e-a107d8f85640)
-
+\+ token 테이블의 login_id는 user 테이블의 login_id와 동일합니다.
 ## schema.sql
 ```sql
 SET foreign_key_checks = 0;
