@@ -89,12 +89,12 @@ VO 는 정확하게 DTO 와 비교가 되어야 한다고 봅니다 저는. DTO 
 다만 누군가 공개하기 싫은 필드를 추가했는데 빌더가 클래스에 달려있으면 그게 빌더때문에 의도치않게 노출되는 경우도 있어서요.
 
 ### 테스트 코드를 위한 생성자 추가가 괜찮은지
-[IssueControllerTest 코드](https://github.com/codesquad-members-2023/issue-tracker-max/pull/55/files/febffd654449e61307872e438fc303505330a9d7#diff-0da26533fcbc7d18c00920ea855d74f5450115367dfd3c3a7194e0436274cb64)
+[IssueControllerTest 코드](https://github.com/codesquad-members-2023/issue-tracker-max/pull/55/files/febffd654449e61307872e438fc303505330a9d7#diff-0da26533fcbc7d18c00920ea855d74f5450115367dfd3c3a7194e0436274cb64)<br>
 - **리뷰어 답변** <br>
 네 저는 안좋게 보긴합니다. 어차피 Serialize 되면 문자열이 될텐데 굳이 IssueCreateRequest 이 class 를 사용하지 않아도 되지 않을까요?
 
 ### 코드 중복 및 성능에 관한 고민
-[IssueMapper.xml 코드](https://github.com/codesquad-members-2023/issue-tracker-max/pull/55/files/febffd654449e61307872e438fc303505330a9d7#diff-6ef4b95c4abf250830ecd82ddcc5dcc25abe9ea9a8150abd60f0d894f51bb8ee)
+[IssueMapper.xml 코드](https://github.com/codesquad-members-2023/issue-tracker-max/pull/55/files/febffd654449e61307872e438fc303505330a9d7#diff-6ef4b95c4abf250830ecd82ddcc5dcc25abe9ea9a8150abd60f0d894f51bb8ee) <br>
 필터 조건에 부합하는 이슈 개수를 구하기 위해 47~55번째 줄과 동일한 코드를 작성하게 되었습니다.
 1. 구조적으로 일정량의 코드가 중복 되어도 괜찮은지,
 2. 성능 상으로 한번의 이슈 목록 조회를 위해 JOIN이 많은 쿼리를 두번 보내도 괜찮은건지 궁금합니다.
