@@ -10,3 +10,11 @@
 ## OAuth 로그인 시 발생한 이슈
 - CORS 에러
     - Github OAuth 로그인 시, 로컬에서 처리 및 테스트를 하기 위해서 `Authorization callback URL` 를 localhost:8080로 설정하여 사용했습니다.
+
+## JWT Token 적용 시, CORS 발생 이슈
+- doFilter()를 진행했는데, HttpMethod가 Options일 때는 doFilter()를 하지 않고 바로 return 하게 만들어야 했다. <br>
+- 배포 서버에 접근 전, preflight로 Options method로 요청을 보내게 되는데, 이 때 Request Header에 Authorization 값으로 JWT Token이 들어있지 않았기 때문에 CORS 오류 발생하게 된 것이다.<br>
+- HttpMethod가 Options일 경우, Filter에서 바로 return 하게 만들어 해당 접근을 허용해주게 만들었다. <br>
+[이해 참고 블로그](https://velog.io/@gillog/Spring-CORS-preFlightOPTIONS-Method-Interceptor-%EA%B2%80%EC%A6%9D-%EB%A1%9C%EC%A7%81-%EC%A0%9C%EC%99%B8%ED%95%B4%EC%A3%BC%EA%B8%B0Access-to-XMLHttpRequest-at-https-from-origin-https-has-been-blocked-by-CORS-policy-Response-to-preflight-request-doesnt-pass-access-control-check-It-does-not-have-HTTP-ok-status)
+
+
